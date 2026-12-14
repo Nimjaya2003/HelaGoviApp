@@ -1,97 +1,306 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🌱 FloraGuard | HelaGovi
 
-# Getting Started
+### IoT-Enabled Smart Plant Monitoring and Protection System
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+![IoT](https://img.shields.io/badge/IoT-Smart%20Agriculture-green)
+![ESP32](https://img.shields.io/badge/Hardware-ESP32-red)
+![React Native](https://img.shields.io/badge/Frontend-React%20Native-61DAFB)
+![C++](https://img.shields.io/badge/Embedded-C%2B%2B-blue)
+![Status](https://img.shields.io/badge/Status-Prototype%20Completed-success)
 
-## Step 1: Start Metro
+## 📖 Project Overview
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+**FloraGuard** is an IoT-enabled smart plant monitoring and protection system designed to support sustainable agriculture through automated irrigation, real-time environmental monitoring and basic plant protection.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+The system integrates embedded hardware, cloud communication and a mobile application named **HelaGovi**, allowing users to remotely monitor soil conditions, control irrigation and receive movement-detection alerts.
 
-```sh
-# Using npm
+This project was collaboratively developed by three Computer Engineering undergraduates at the University of Sri Jayewardenepura.
+
+## 🎯 Problem Statement
+
+Traditional agricultural practices face several challenges:
+
+- Water wastage due to manual and schedule-based irrigation.
+- Overwatering and insufficient watering.
+- Crop damage caused by unwanted animal movement.
+- Continuous manual monitoring requirements.
+- Limited access to real-time agricultural information.
+
+FloraGuard addresses these challenges by combining IoT technology, automated control and mobile-based monitoring.
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| Smart Irrigation | Automatically controls irrigation based on soil-moisture readings. |
+| Real-Time Monitoring | Displays sensor readings and device status through the mobile application. |
+| Plant Protection | Detects unwanted movement using PIR sensors and activates an acoustic deterrent. |
+| Remote Control | Enables manual irrigation control through the mobile application. |
+| User Authentication | Provides user registration and login functionality. |
+| Data Visualization | Displays historical soil-moisture readings. |
+| Local Edge Processing | Maintains basic automated irrigation logic during cloud connectivity interruptions. |
+| Zone Management | Supports a conceptual four-zone agricultural classification for future expansion. |
+
+## 🏗️ System Architecture
+
+The system follows a three-layer IoT architecture.
+
+```text
+           HelaGovi Mobile Application
+                       ↕
+          Cloud Backend & Data Storage
+                       ↕
+                ESP32 Controller
+                 /           \
+           Sensors          Actuators
+              |                 |
+       Soil Moisture          Relay
+       PIR Sensor          Solenoid Valve
+                              Buzzer
+```
+
+### Edge Layer
+
+- ESP32 microcontroller
+- Sensor data acquisition
+- Local irrigation decision-making
+- Movement detection
+- Physical actuator control
+
+
+### Cloud Layer – Amazon Web Services (AWS)
+
+- AWS IoT Core for communication between the ESP32 and cloud services.
+- MQTT protocol for sensor telemetry and remote control commands.
+- Amazon DynamoDB for sensor data and system state storage.
+- Amazon Cognito for user authentication and access management.
+- AWS AppSync for mobile application and backend integration.
+
+### Application Layer
+
+- Mobile monitoring dashboard
+- User registration and login
+- Soil-moisture visualization
+- Manual irrigation control
+- Farm-zone management
+- Movement-detection alerts
+
+## 🛠️ Technologies Used
+
+| Category | Technology |
+|---|---|
+| Mobile Application | React Native |
+| Edge Controller | ESP32 |
+| Embedded Programming | Arduino C++ |
+| Development Environment | Arduino IDE |
+| Communication | Wi-Fi |
+| Backend | Cloud-based services |
+| Version Control | Git & GitHub |
+
+## 🔌 Hardware Components
+
+| Component | Purpose |
+|---|---|
+| ESP32 | Edge processing and wireless communication |
+| Capacitive Soil Moisture Sensor v1.2 | Soil-moisture measurement |
+| HC-SR501 PIR Sensor | Movement detection |
+| Relay Module | Electrical switching |
+| 12V DC Solenoid Valve | Water-flow control |
+| Active Buzzer | Acoustic deterrence |
+| Power Supply | Electrical power delivery |
+| Rubber Tubing | Water distribution |
+| Gravity-Fed Reservoir | Water supply |
+
+## 🌾 Agricultural Zone Classification
+
+The project introduces four conceptual agricultural zones based on relative crop water requirements.
+
+| Zone | Water Requirement | Example Crops |
+|---|---|---|
+| Zone 1 | Very High | Paddy, water spinach, taro |
+| Zone 2 | High | Tomato, cucumber, brinjal |
+| Zone 3 | Moderate | Chilli, okra, beans |
+| Zone 4 | Low | Cactus, aloe, agave |
+
+The current physical prototype implements one complete irrigation zone as a proof of concept. The four-zone classification provides a foundation for future expansion with additional sensors, independently controlled valves and crop-specific calibration.
+
+## 📱 HelaGovi Mobile Application
+
+HelaGovi is the user-facing mobile application of the FloraGuard system.
+
+### Application Features
+
+- User registration and login
+- Real-time soil-moisture monitoring
+- Historical moisture visualization
+- Manual irrigation ON/OFF control
+- Farm-zone management
+- Device status monitoring
+- Movement-detection alerts
+
+## ⚙️ How the System Works
+
+1. The capacitive soil-moisture sensor measures soil conditions.
+2. The ESP32 processes the sensor readings.
+3. Irrigation is activated when the programmed moisture condition is reached.
+4. The relay controls the water-flow mechanism.
+5. The PIR sensor monitors movement around the cultivation area.
+6. When movement is detected, the buzzer provides an acoustic response.
+7. Sensor readings and system status are communicated to the cloud.
+8. Users can monitor and manually control the system through HelaGovi.
+
+## 💻 Getting Started
+
+### Prerequisites
+
+Before running the mobile application, install and configure:
+
+- Node.js
+- npm or Yarn
+- React Native development environment
+- Android Studio for Android development
+- Xcode and CocoaPods for iOS development
+- Git
+
+Follow the official [React Native Environment Setup Guide](https://reactnative.dev/docs/set-up-your-environment).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Nimjaya2003/HelaGoviApp.git
+cd HelaGoviApp
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+Alternatively, if using Yarn:
+
+```bash
+yarn install
+```
+
+### 3. Configure Cloud Services
+
+Configure the cloud backend and authentication services required by the application.
+
+Use the appropriate project configuration and environment-specific settings. Do not commit private credentials, passwords, access keys or device certificates to the repository.
+
+### 4. Start Metro
+
+```bash
 npm start
+```
 
-# OR using Yarn
+Or:
+
+```bash
 yarn start
 ```
 
-## Step 2: Build and run your app
+### 5. Run the Android Application
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Open another terminal while Metro is running:
 
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
+```
 
-# OR using Yarn
+Or:
+
+```bash
 yarn android
 ```
 
-### iOS
+### 6. Run the iOS Application
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+On macOS, install the required CocoaPods dependencies:
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
+cd ios
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Then run:
 
-```sh
-# Using npm
+```bash
 npm run ios
+```
 
-# OR using Yarn
+Or:
+
+```bash
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🧪 Engineering Challenges and Solutions
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+| Challenge | Engineering Solution |
+|---|---|
+| Unstable Wi-Fi connectivity | Local irrigation-control logic implemented on the ESP32. |
+| Inconsistent ADC sensor readings | Experimental sensor calibration and repeated testing. |
+| Insufficient solenoid valve pressure | Elevated gravity-fed water reservoir to improve water pressure. |
+| Integration of hardware and software | Iterative development and functional system testing. |
 
-## Step 3: Modify your app
+## 📊 Project Outcomes
 
-Now that you have successfully run the app, let's make changes!
+- Developed a functional IoT-enabled agricultural monitoring prototype.
+- Integrated environmental sensors with automated irrigation control.
+- Enabled remote monitoring and manual control through a mobile application.
+- Implemented movement detection and acoustic plant protection.
+- Demonstrated a scalable architecture for future multi-zone irrigation.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🚀 Future Enhancements
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Independent multi-zone irrigation control
+- Weather API integration
+- Predictive irrigation using historical data
+- AI-based plant-health and pest monitoring
+- ESP32-CAM integration
+- Additional environmental and nutrient sensors
+- Custom PCB development
+- Weather-resistant hardware enclosure
+- ESP-NOW mesh network expansion
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 👥 Project Contributors
 
-## Congratulations! :tada:
+| Team Member | Primary Contributions |
+|---|---|
+| Siriwardhana W.A.S.W. | Mobile application frontend, UI/UX dashboard design and authentication integration |
+| Charithpriya D.M.S. | Embedded C++ programming, hardware assembly, wiring, sensor calibration and testing |
+| Pathiwilla D.R.N.L. | Cloud backend, system architecture, database integration and power routing |
 
-You've successfully run and modified your React Native App. :partying_face:
+This project represents the collaborative effort of all three team members across hardware engineering, software development and cloud integration.
 
-### Now what?
+## 🎓 Academic Information
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- **University:** University of Sri Jayewardenepura
+- **Faculty:** Faculty of Engineering
+- **Department:** Computer Engineering
+- **Project Category:** Hardware Computing Group Project
+- **Development Duration:** 14 Weeks
+- **Project Year:** 2026
 
-# Troubleshooting
+## 📌 Project Status
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Functional proof-of-concept prototype completed.
 
-# Learn More
+The current implementation demonstrates the integration of embedded systems, cloud connectivity and mobile application development for smart agricultural monitoring and protection.
 
-To learn more about React Native, take a look at the following resources:
+## 📚 Resources
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- [React Native Documentation](https://reactnative.dev/docs/getting-started)
+- [React Native Troubleshooting](https://reactnative.dev/docs/troubleshooting)
+- [ESP32 Documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/)
+- [Arduino Documentation](https://docs.arduino.cc/)
+
+---
+
+### 🌱 FloraGuard – Connecting Technology with Sustainable Agriculture
+
+Developed collaboratively with a vision for smarter, more sustainable agricultural practices.
